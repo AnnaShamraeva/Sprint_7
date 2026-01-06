@@ -20,8 +20,8 @@ class TestDeleteCourier:
     @allure.step('Удаление курьера без id')
     def test_delete_courier_whithout_id(self):
         r = requests.delete(UrlAndEndpoint.DELETE_COURIER)  
-        assert r.status_code == 404
-        assert Message.DELETE_NOT_EXISTING_COURIER == r.text
+        assert r.status_code == 400
+        assert Message.DELETE_COURIER_WHIHOUT_ID == r.text
 
     @allure.step('Удаление неуществующего курьера')
     def test_delete_not_existing_courier(self):

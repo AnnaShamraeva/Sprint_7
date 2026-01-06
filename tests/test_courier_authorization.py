@@ -20,11 +20,11 @@ class TestCourierAuthorization:
     def test_courier_authorization_without_login(self, create_courier):
         login_pass = create_courier
         r = requests.post(UrlAndEndpoint.LOGIN_COURIER, data={
-            'login': 'nonexistentcourier',
+            'login': '',
             'password': login_pass[1]
         })
         assert r.status_code == 400
-        assert Message.LOGIN_NOT_EXISTING_COURIER == r.text
+        assert Message.LOGIN_COURIER_WITHOUT_DATA == r.text
 
     @allure.step('Авторизация курьера без пароля')
     def test_courier_autorization_whithout_password(self, create_courier):
